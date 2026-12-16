@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
 import com.begleiter.chat.core.database.BegleiterDatabase
+import com.begleiter.chat.core.database.dao.CompanionConfigDao
 import com.begleiter.chat.core.database.dao.ConversationDao
 import com.begleiter.chat.core.database.dao.MessageDao
 import com.begleiter.chat.core.database.dao.TagDao
@@ -20,6 +21,7 @@ import com.begleiter.chat.core.service.CompanionForegroundService
 import com.begleiter.chat.core.service.NotificationHelper
 import com.begleiter.chat.core.service.DeviceContextProvider
 import com.begleiter.chat.core.usecase.AutoTagMessageUseCase
+import com.begleiter.chat.core.usecase.TriggerEvaluator
 import com.begleiter.chat.data.remote.ai.AIRepositoryImpl
 import com.begleiter.chat.data.remote.ai.ChatApiService
 import com.begleiter.chat.data.remote.ai.ImageGenerationRepositoryImpl
@@ -166,9 +168,11 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideCompanionConfigRepository(
+        companionConfigDao: CompanionConfigDao,
         secureConfigManager: SecureConfigManager,
-        preferencesDataStore: androidx.datastore.preferences.PreferencesDataStore
-    ): CompanionConfigRepository = CompanionConfigRepositoryImpl(secureConfigManager, preferencesDataStore)
+        @ApplicationContext context: Context
+    ): CompanionConfigRepository =
+        CompanionConfigRepositoryImpl(companionConfigDao, secureConfigManager, context)
 
     @Provides
     @Singleton
@@ -198,16 +202,22 @@ object ProactiveModule {
 
     @Provides
     @Singleton
+    fun provideTriggerEvaluator(): TriggerEvaluator = TriggerEvaluator()
+
+    @Provides
+    @Singleton
     fun provideProactiveEngine(
         aiRepository: AIRepository,
         messageRepository: MessageRepository,
         notificationHelper: NotificationHelper,
-        companionConfigRepository: CompanionConfigRepository
+        companionConfigRepository: CompanionConfigRepository,
+        triggerEvaluator: TriggerEvaluator
     ): ProactiveEngine = ProactiveEngine(
         aiRepository = aiRepository,
         messageRepository = messageRepository,
         notificationHelper = notificationHelper,
-        configRepository = companionConfigRepository
+        configRepository = companionConfigRepository,
+        triggerEvaluator = triggerEvaluator
     )
 }
 
