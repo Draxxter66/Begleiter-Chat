@@ -35,7 +35,7 @@ import javax.inject.Inject
 @HiltViewModel
 class ExportViewModel @Inject constructor(
     private val messageRepository: MessageRepository,
-    @androidx.hilt.android.qualifiers.ApplicationContext private val context: Context
+    @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context
 ) : androidx.lifecycle.ViewModel() {
 
     private val _includeProactive = mutableStateOf(true)

@@ -10,7 +10,7 @@ import javax.inject.Singleton
 
 @Singleton
 class SecureConfigManager @Inject constructor(
-    @androidx.hilt.android.qualifiers.ApplicationContext private val context: Context
+    @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context
 ) {
 
     private val masterKey by lazy {

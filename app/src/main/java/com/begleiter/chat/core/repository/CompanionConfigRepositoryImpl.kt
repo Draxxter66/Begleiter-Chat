@@ -19,7 +19,7 @@ import javax.inject.Singleton
 class CompanionConfigRepositoryImpl @Inject constructor(
     private val companionConfigDao: CompanionConfigDao,
     private val secureConfigManager: SecureConfigManager,
-    @androidx.hilt.android.qualifiers.ApplicationContext private val context: Context
+    @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context
 ) : CompanionConfigRepository {
 
     private val dataStore = context.companionPreferencesDataStore

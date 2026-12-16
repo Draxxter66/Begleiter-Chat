@@ -70,7 +70,7 @@ class SettingsViewModel @Inject constructor(
     private val tagRepository: TagRepository,
     private val autoTagUseCase: AutoTagMessageUseCase,
     private val secureConfigManager: SecureConfigManager,
-    @androidx.hilt.android.qualifiers.ApplicationContext private val context: Context
+    @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context
 ) : androidx.lifecycle.ViewModel() {
 
     private val _isAdvancedMode = mutableStateOf(false)

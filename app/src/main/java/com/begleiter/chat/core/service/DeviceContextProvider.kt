@@ -22,7 +22,7 @@ import javax.inject.Singleton
  * Wird einmal initialisiert und hält den letzten bekannten Zustand im StateFlow.
  */
 @Singleton
-class DeviceContextProvider @Inject constructor(@androidx.hilt.android.qualifiers.ApplicationContext private val context: Context) {
+class DeviceContextProvider @Inject constructor(@dagger.hilt.android.qualifiers.ApplicationContext private val context: Context) {
 
     private val _deviceState = MutableStateFlow<DeviceState?>(null)
     val deviceState: StateFlow<DeviceState?> = _deviceState.asStateFlow()

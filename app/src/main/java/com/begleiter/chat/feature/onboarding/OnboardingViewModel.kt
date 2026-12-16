@@ -23,7 +23,7 @@ class OnboardingViewModel @Inject constructor(
     private val configRepository: CompanionConfigRepository,
     private val secureConfigManager: SecureConfigManager,
     private val aiRepository: AIRepository,
-    @androidx.hilt.android.qualifiers.ApplicationContext private val context: Context
+    @dagger.hilt.android.qualifiers.ApplicationContext private val context: Context
 ) : ViewModel() {
 
     private val _hasCompletedOnboarding = MutableStateFlow(false)
