@@ -295,12 +295,12 @@ fun PersonaCard(
         Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
                 painter = androidx.compose.ui.res.painterResource(id = persona.iconRes),
-                contentDescription = persona.name,
+                contentDescription = persona.displayName,
                 modifier = Modifier.size(48.dp),
                 tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
             )
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(top = 8.dp))
-            Text(text = persona.name, fontSize = 18.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+            Text(text = persona.displayName, fontSize = 18.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
             androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(top = 4.dp))
             Text(text = persona.description, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.TextAlign.Center)
         }

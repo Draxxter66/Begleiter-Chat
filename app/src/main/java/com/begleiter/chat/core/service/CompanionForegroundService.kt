@@ -9,20 +9,20 @@ import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.Network
-import android.net.NetworkCallback
 import android.net.NetworkRequest
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.begleiter.chat.R
-import com.begleiter.chat.feature.chat.ChatActivity
+import com.begleiter.chat.MainActivity
 import com.begleiter.chat.feature.proactive.ProactiveEngine
 import com.begleiter.chat.core.repository.CompanionConfigRepository
 import com.begleiter.chat.core.secure.SecureConfigManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -104,7 +104,7 @@ class CompanionForegroundService @Inject constructor(
 
         val contentIntent = PendingIntent.getActivity(
             this, 0,
-            Intent(this, ChatActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
@@ -195,7 +195,7 @@ class CompanionForegroundService @Inject constructor(
                     }
                 }
                 val intervalMinutes = configRepository.getConfigBlocking()?.proactiveIntervalMinutes ?: 30
-                delay(intervalMinutes.minutes)
+                delay(intervalMinutes * 60_000L)
             }
         }
     }

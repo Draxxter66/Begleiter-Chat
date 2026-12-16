@@ -10,8 +10,8 @@ import com.begleiter.chat.core.database.dao.CompanionConfigDao
 import com.begleiter.chat.core.database.entity.CompanionConfigEntity
 import com.begleiter.chat.core.secure.SecureConfigManager
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.tasks.await
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
@@ -34,17 +34,11 @@ class CompanionConfigRepositoryImpl @Inject constructor(
 
     override fun getConfig(): Flow<CompanionConfigEntity> {
         return companionConfigDao.getDefault()
-            .map { config ->
-                if (config == null) {
-                    CompanionConfigEntity()
-                } else {
-                    config
-                }
-            }
+            .map { config -> config ?: CompanionConfigEntity() }
     }
 
-    override fun getConfigBlocking(): CompanionConfigEntity? {
-        return companionConfigDao.getDefault().firstOrNull()
+    override suspend fun getConfigBlocking(): CompanionConfigEntity? {
+        return companionConfigDao.getDefaultOnce() ?: CompanionConfigEntity()
     }
 
     override suspend fun updateConfig(config: CompanionConfigEntity) {
@@ -101,7 +95,7 @@ class CompanionConfigRepositoryImpl @Inject constructor(
             it[KEY_QUIET_HOURS_END] = quietHoursEnd ?: ""
             it[KEY_MAX_PER_DAY] = maxPerDay
         }
-        companionConfigDao.getDefault().firstOrNull()?.let { config ->
+        companionConfigDao.getDefaultOnce()?.let { config ->
             companionConfigDao.insert(config.copy(
                 proactiveEnabled = enabled,
                 proactiveIntervalMinutes = intervalMinutes,
@@ -115,7 +109,7 @@ class CompanionConfigRepositoryImpl @Inject constructor(
 
     override suspend fun updateProactiveTriggers(triggers: List<com.begleiter.chat.core.model.TriggerRule>) {
         val json = kotlinx.serialization.json.Json.encodeToString(com.begleiter.chat.core.model.TriggerRule.serializer(), triggers)
-        companionConfigDao.getDefault().firstOrNull()?.let { config ->
+        companionConfigDao.getDefaultOnce()?.let { config ->
             companionConfigDao.insert(config.copy(
                 proactiveTriggers = json,
                 updatedAt = System.currentTimeMillis()
@@ -132,7 +126,7 @@ class CompanionConfigRepositoryImpl @Inject constructor(
         presencePenalty: Float,
         frequencyPenalty: Float
     ) {
-        companionConfigDao.getDefault().firstOrNull()?.let { config ->
+        companionConfigDao.getDefaultOnce()?.let { config ->
             companionConfigDao.insert(config.copy(
                 modelId = modelId,
                 baseUrl = baseUrl,

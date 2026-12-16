@@ -100,7 +100,7 @@ class OnboardingViewModel @Inject constructor(
         // Save config
         viewModelScope.launch {
             configRepository.saveConfig(
-                name = persona.name,
+                name = persona.displayName,
                 systemPrompt = persona.systemPrompt,
                 modelId = "gpt-4o-mini", // Default, user can change later
                 baseUrl = "https://api.openai.com/v1",

@@ -40,6 +40,7 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -161,9 +162,8 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideMessageRepository(
-        messageDao: MessageDao,
-        conversationDao: ConversationDao
-    ): MessageRepository = MessageRepositoryImpl(messageDao, conversationDao)
+        messageDao: MessageDao
+    ): MessageRepository = MessageRepositoryImpl(messageDao)
 
     @Provides
     @Singleton
