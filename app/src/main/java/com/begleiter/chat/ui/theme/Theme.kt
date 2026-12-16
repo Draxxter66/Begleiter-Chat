@@ -94,11 +94,9 @@ fun BegleiterChatTheme(
         WindowCompat.setDecorFitsSystemWindows(window, false)
         window.statusBarColor = colorScheme.background.toArgb()
         window.navigationBarColor = colorScheme.background.toArgb()
-        val controller = window.insetsController
-        if (controller != null) {
-            controller.isAppearanceLightStatusBars = !darkTheme
-            controller.isAppearanceLightNavigationBars = !darkTheme
-        }
+        val controller = WindowCompat.getInsetsController(window, view)
+        controller.isAppearanceLightStatusBars = !darkTheme
+        controller.isAppearanceLightNavigationBars = !darkTheme
     }
 
     MaterialTheme(

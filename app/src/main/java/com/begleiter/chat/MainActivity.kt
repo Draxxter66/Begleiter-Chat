@@ -2,12 +2,13 @@ package com.begleiter.chat
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.begleiter.chat.feature.navigation.AppNavHost
 import com.begleiter.chat.feature.onboarding.OnboardingScreen
 import com.begleiter.chat.feature.onboarding.OnboardingViewModel
