@@ -1,7 +1,7 @@
 package com.begleiter.chat.core.di
 
 import android.content.Context
-import androidx.datastore.preferences.preferencesDataStore
+import com.begleiter.chat.core.datastore.companionPreferencesDataStore
 import androidx.room.Room
 import com.begleiter.chat.core.database.BegleiterDatabase
 import com.begleiter.chat.core.database.dao.CompanionConfigDao
@@ -77,7 +77,7 @@ object PreferencesModule {
     @Provides
     @Singleton
     fun providePreferencesDataStore(@ApplicationContext context: Context) =
-        context.preferencesDataStore("companion_prefs")
+        context.companionPreferencesDataStore
 
     @Provides
     @Singleton

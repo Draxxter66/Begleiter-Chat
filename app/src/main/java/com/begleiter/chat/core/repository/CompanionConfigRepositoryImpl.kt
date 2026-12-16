@@ -3,7 +3,7 @@ package com.begleiter.chat.core.repository
 import android.content.Context
 import androidx.datastore.preferences.core.PreferencesKeys
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.preferencesDataStore
+import com.begleiter.chat.core.datastore.companionPreferencesDataStore
 import com.begleiter.chat.core.database.dao.CompanionConfigDao
 import com.begleiter.chat.core.database.entity.CompanionConfigEntity
 import com.begleiter.chat.core.secure.SecureConfigManager
@@ -22,7 +22,7 @@ class CompanionConfigRepositoryImpl @Inject constructor(
     @androidx.hilt.android.qualifiers.ApplicationContext private val context: Context
 ) : CompanionConfigRepository {
 
-    private val dataStore = context.preferencesDataStore("companion_prefs")
+    private val dataStore = context.companionPreferencesDataStore
     private val KEY_PROACTIVE_ENABLED = PreferencesKeys.boolean("proactive_enabled")
     private val KEY_PROACTIVE_INTERVAL = PreferencesKeys.int("proactive_interval_minutes")
     private val KEY_QUIET_HOURS_START = PreferencesKeys.string("quiet_hours_start")
