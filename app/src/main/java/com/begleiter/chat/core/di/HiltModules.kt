@@ -26,7 +26,6 @@ import com.begleiter.chat.data.remote.ai.ImageGenerationRepositoryImpl
 import com.begleiter.chat.data.remote.ai.provider.OpenAIImageGenProvider
 import com.begleiter.chat.data.remote.ai.provider.StabilityImageGenProvider
 import com.begleiter.chat.feature.proactive.ProactiveEngine
-import com.begleiter.chat.ui.theme.Theme
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

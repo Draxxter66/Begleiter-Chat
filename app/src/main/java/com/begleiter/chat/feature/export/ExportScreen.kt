@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.begleiter.chat.core.repository.MessageRepository
-import com.begleiter.chat.ui.theme.Theme.BegleiterChatTheme
+import com.begleiter.chat.ui.theme.BegleiterChatTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import java.io.File

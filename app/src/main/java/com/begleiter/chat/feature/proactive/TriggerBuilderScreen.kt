@@ -325,7 +325,7 @@ fun AddRuleDialog(
                 description = "Jeden Tag zur eingestellten Uhrzeit"
             )
             if (triggerType == "time" && selectedTrigger == null) {
-                TimeBasedConfig(selectedTrigger -> Unit) // Placeholder für Time Picker
+                // Auswahl erfolgt über den Picker weiter unten
             }
 
             OutlinedChoice(

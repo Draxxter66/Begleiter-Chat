@@ -11,7 +11,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.begleiter.chat.feature.navigation.AppNavHost
 import com.begleiter.chat.feature.onboarding.OnboardingScreen
 import com.begleiter.chat.feature.onboarding.OnboardingViewModel
-import com.begleiter.chat.ui.theme.Theme.BegleiterChatTheme
+import com.begleiter.chat.ui.theme.BegleiterChatTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint

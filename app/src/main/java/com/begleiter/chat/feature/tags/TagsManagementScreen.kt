@@ -33,7 +33,7 @@ import com.begleiter.chat.core.database.entity.TagEntity
 import com.begleiter.chat.core.model.TagSource
 import com.begleiter.chat.core.repository.TagRepository
 import com.begleiter.chat.core.usecase.AutoTagMessageUseCase
-import com.begleiter.chat.ui.theme.Theme.BegleiterChatTheme
+import com.begleiter.chat.ui.theme.BegleiterChatTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject

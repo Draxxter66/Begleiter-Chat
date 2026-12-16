@@ -4,6 +4,9 @@ import com.begleiter.chat.domain.model.ImageGenRequest
 import com.begleiter.chat.domain.model.ImageGenResponse
 import com.begleiter.chat.domain.model.ImageGenImage
 import kotlinx.coroutines.flow.flow
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -95,5 +98,5 @@ data class StabilityImageGenResponse(
 data class StabilityArtifact(
     val base64: String,
     val seed: Long,
-    val finishReason: String
+    @SerialName("finish_reason") val finishReason: String? = null
 )

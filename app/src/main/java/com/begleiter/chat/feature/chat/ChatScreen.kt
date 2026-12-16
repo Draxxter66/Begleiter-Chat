@@ -34,7 +34,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.begleiter.chat.core.database.entity.MessageEntity
 import com.begleiter.chat.core.database.entity.MessageRole
 import com.begleiter.chat.feature.navigation.NavGraph
-import com.begleiter.chat.ui.theme.Theme.BegleiterChatTheme
+import com.begleiter.chat.ui.theme.BegleiterChatTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.foundation.lazy.LazyColumn

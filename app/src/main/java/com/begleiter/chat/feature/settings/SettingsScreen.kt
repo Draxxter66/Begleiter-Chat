@@ -57,7 +57,7 @@ import com.begleiter.chat.core.repository.MessageRepository
 import com.begleiter.chat.core.repository.TagRepository
 import com.begleiter.chat.core.secure.SecureConfigManager
 import com.begleiter.chat.core.usecase.AutoTagMessageUseCase
-import com.begleiter.chat.ui.theme.Theme.BegleiterChatTheme
+import com.begleiter.chat.ui.theme.BegleiterChatTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
