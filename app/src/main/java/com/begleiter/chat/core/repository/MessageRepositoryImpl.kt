@@ -44,11 +44,8 @@ class MessageRepositoryImpl @Inject constructor(
 
     override suspend fun deleteOldMessages(beforeTimestamp: Long) = messageDao.deleteOldMessages(beforeTimestamp)
 
-    override suspend fun getMessagesByConversation(conversationId: String) =
-        messageDao.getMessagesByConversation(conversationId)
-
-    override suspend fun getRecentUserMessages(conversationId: String, limit: Int) =
-        messageDao.getRecentUserMessages(conversationId, limit)
+    override suspend fun getMessagesByConversationOnce(conversationId: String) =
+        messageDao.getMessagesByConversationOnce(conversationId)
 
     override suspend fun getAllMessages(
         includeProactive: Boolean = true,

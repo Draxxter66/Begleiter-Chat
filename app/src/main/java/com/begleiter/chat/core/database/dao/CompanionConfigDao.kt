@@ -23,6 +23,9 @@ interface CompanionConfigDao {
     @Query("SELECT * FROM companion_configs WHERE id = 'default'")
     fun getDefault(): Flow<CompanionConfigEntity?>
 
+    @Query("SELECT * FROM companion_configs WHERE id = 'default'")
+    suspend fun getDefaultOnce(): CompanionConfigEntity?
+
     @Query("DELETE FROM companion_configs WHERE id = :id")
     suspend fun delete(id: String)
 }

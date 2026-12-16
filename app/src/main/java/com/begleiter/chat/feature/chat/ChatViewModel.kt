@@ -149,7 +149,7 @@ class ChatViewModel @Inject constructor(
 
                 // Fetch recent messages for context (last 50 USER messages)
                 val recentUserMessages = messageRepository.getRecentUserMessages(currentConversationId!!, 50)
-                val allMessages = messageRepository.getMessagesByConversation(currentConversationId!!)
+                val allMessages = messageRepository.getMessagesByConversationOnce(currentConversationId!!)
                 val chatMessages = allMessages.map { it.toChatMessage() }
 
                 streamingJob = viewModelScope.launch {

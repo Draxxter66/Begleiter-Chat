@@ -38,9 +38,7 @@ interface MessageRepository {
 
     suspend fun deleteByConversation(conversationId: String)
 
-    suspend fun getMessagesByConversation(conversationId: String): List<MessageEntity>
-
-    suspend fun getRecentUserMessages(conversationId: String, limit: Int): List<MessageEntity>
+    suspend fun getMessagesByConversationOnce(conversationId: String): List<MessageEntity>
 
     suspend fun deleteOldMessages(beforeTimestamp: Long): Int
 

@@ -62,10 +62,7 @@ interface MessageDao {
     suspend fun deleteByConversation(conversationId: String)
 
     @Query("SELECT * FROM messages WHERE conversationId = :conversationId ORDER BY timestamp DESC")
-    suspend fun getMessagesByConversation(conversationId: String): List<MessageEntity>
-
-    @Query("SELECT * FROM messages WHERE conversationId = :conversationId AND role = 'USER' ORDER BY timestamp DESC LIMIT :limit")
-    suspend fun getRecentUserMessages(conversationId: String, limit: Int): List<MessageEntity>
+    suspend fun getMessagesByConversationOnce(conversationId: String): List<MessageEntity>
 
     @Query("DELETE FROM messages WHERE timestamp < :beforeTimestamp")
     suspend fun deleteOldMessages(beforeTimestamp: Long): Int

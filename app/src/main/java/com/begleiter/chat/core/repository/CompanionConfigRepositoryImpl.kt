@@ -1,8 +1,10 @@
 package com.begleiter.chat.core.repository
 
 import android.content.Context
-import androidx.datastore.preferences.core.PreferencesKeys
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.begleiter.chat.core.datastore.companionPreferencesDataStore
 import com.begleiter.chat.core.database.dao.CompanionConfigDao
 import com.begleiter.chat.core.database.entity.CompanionConfigEntity
@@ -23,12 +25,12 @@ class CompanionConfigRepositoryImpl @Inject constructor(
 ) : CompanionConfigRepository {
 
     private val dataStore = context.companionPreferencesDataStore
-    private val KEY_PROACTIVE_ENABLED = PreferencesKeys.boolean("proactive_enabled")
-    private val KEY_PROACTIVE_INTERVAL = PreferencesKeys.int("proactive_interval_minutes")
-    private val KEY_QUIET_HOURS_START = PreferencesKeys.string("quiet_hours_start")
-    private val KEY_QUIET_HOURS_END = PreferencesKeys.string("quiet_hours_end")
-    private val KEY_MAX_PER_DAY = PreferencesKeys.int("proactive_max_per_day")
-    private val KEY_ONBOARDING_COMPLETE = PreferencesKeys.boolean("onboarding_complete")
+    private val KEY_PROACTIVE_ENABLED = booleanPreferencesKey("proactive_enabled")
+    private val KEY_PROACTIVE_INTERVAL = intPreferencesKey("proactive_interval_minutes")
+    private val KEY_QUIET_HOURS_START = stringPreferencesKey("quiet_hours_start")
+    private val KEY_QUIET_HOURS_END = stringPreferencesKey("quiet_hours_end")
+    private val KEY_MAX_PER_DAY = intPreferencesKey("proactive_max_per_day")
+    private val KEY_ONBOARDING_COMPLETE = booleanPreferencesKey("onboarding_complete")
 
     override fun getConfig(): Flow<CompanionConfigEntity> {
         return companionConfigDao.getDefault()
@@ -73,14 +75,14 @@ class CompanionConfigRepositoryImpl @Inject constructor(
 
     override suspend fun updateApiKey(apiKey: String) {
         secureConfigManager.saveString("api_key", apiKey)
-        companionConfigDao.getDefault().firstOrNull()?.let { config ->
+        companionConfigDao.getDefaultOnce()?.let { config ->
             companionConfigDao.insert(config.copy(apiKeyEncrypted = apiKey, updatedAt = System.currentTimeMillis()))
         }
     }
 
     override suspend fun updateImageGenApiKey(apiKey: String) {
         secureConfigManager.saveString("imagegen_api_key", apiKey)
-        companionConfigDao.getDefault().firstOrNull()?.let { config ->
+        companionConfigDao.getDefaultOnce()?.let { config ->
             companionConfigDao.insert(config.copy(imageGenApiKeyEncrypted = apiKey, updatedAt = System.currentTimeMillis()))
         }
     }
