@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Basis-Theme ohne ActionBar; das eigentliche Design kommt aus Compose (BegleiterChatTheme). -->
+    <style name="Theme.BegleiterChat" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

@@ -1,0 +1,225 @@
+package com.begleiter.chat.core.di
+
+import android.content.Context
+import androidx.datastore.preferences.preferencesDataStore
+import androidx.room.Room
+import com.begleiter.chat.core.database.BegleiterDatabase
+import com.begleiter.chat.core.database.dao.ConversationDao
+import com.begleiter.chat.core.database.dao.MessageDao
+import com.begleiter.chat.core.database.dao.TagDao
+import com.begleiter.chat.core.repository.AIRepository
+import com.begleiter.chat.core.repository.CompanionConfigRepository
+import com.begleiter.chat.core.repository.CompanionConfigRepositoryImpl
+import com.begleiter.chat.core.repository.ImageGenerationRepository
+import com.begleiter.chat.core.repository.MessageRepository
+import com.begleiter.chat.core.repository.MessageRepositoryImpl
+import com.begleiter.chat.core.repository.TagRepository
+import com.begleiter.chat.core.repository.TagRepositoryImpl
+import com.begleiter.chat.core.secure.SecureConfigManager
+import com.begleiter.chat.core.service.CompanionForegroundService
+import com.begleiter.chat.core.service.NotificationHelper
+import com.begleiter.chat.core.service.DeviceContextProvider
+import com.begleiter.chat.core.usecase.AutoTagMessageUseCase
+import com.begleiter.chat.data.remote.ai.AIRepositoryImpl
+import com.begleiter.chat.data.remote.ai.ChatApiService
+import com.begleiter.chat.data.remote.ai.ImageGenerationRepositoryImpl
+import com.begleiter.chat.data.remote.ai.provider.OpenAIImageGenProvider
+import com.begleiter.chat.data.remote.ai.provider.StabilityImageGenProvider
+import com.begleiter.chat.feature.proactive.ProactiveEngine
+import com.begleiter.chat.ui.theme.Theme
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.components.ApplicationComponent
+import dagger.hilt.android.components.ServiceComponent
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.android.scopes.Singleton
+import javax.inject.Named
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import kotlinx.serialization.json.Json
+
+@Module
+@InstallIn(ApplicationComponent::class)
+object DatabaseModule {
+
+    @Provides
+    @Singleton
+    fun provideDatabase(@ApplicationContext context: Context): BegleiterDatabase {
+        return Room.databaseBuilder(
+            context.applicationContext,
+            BegleiterDatabase::class.java,
+            "begleiter.db"
+        )
+            .fallbackToDestructiveMigration() // Dev only - replace with migrations later
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideMessageDao(database: BegleiterDatabase): MessageDao = database.messageDao()
+
+    @Provides
+    @Singleton
+    fun provideConversationDao(database: BegleiterDatabase): ConversationDao = database.conversationDao()
+
+    @Provides
+    @Singleton
+    fun provideTagDao(database: BegleiterDatabase): TagDao = database.tagDao()
+}
+
+@Module
+@InstallIn(ApplicationComponent::class)
+object PreferencesModule {
+
+    @Provides
+    @Singleton
+    fun providePreferencesDataStore(@ApplicationContext context: Context) =
+        context.preferencesDataStore("companion_prefs")
+
+    @Provides
+    @Singleton
+    fun provideSecureConfigManager(@ApplicationContext context: Context): SecureConfigManager =
+        SecureConfigManager(context.applicationContext)
+}
+
+@Module
+@InstallIn(ApplicationComponent::class)
+object NetworkModule {
+
+    @Provides
+    @Singleton
+    fun provideOkHttpClient(): OkHttpClient {
+        val logging = HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BODY }
+        return OkHttpClient.Builder()
+            .addInterceptor(logging)
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideRetrofit(
+        okHttpClient: OkHttpClient,
+        @Named("BaseUrl") baseUrl: String
+    ): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl(baseUrl)
+            .client(okHttpClient)
+            .addConverterFactory(Json { ignoreUnknownKeys = true }.asConverterFactory("application/json".toMediaType()))
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideChatApiService(retrofit: Retrofit): ChatApiService = retrofit.create(ChatApiService::class.java)
+}
+
+@Module
+@InstallIn(ApplicationComponent::class)
+object AIModule {
+
+    @Provides
+    @Singleton
+    fun provideAIRepository(
+        chatApiService: ChatApiService,
+        @Named("BaseUrl") baseUrl: String,
+        @Named("ApiKey") apiKey: String,
+        @Named("ModelId") modelId: String
+    ): AIRepository = AIRepositoryImpl(chatApiService, baseUrl, apiKey, modelId)
+
+    @Provides
+    @Singleton
+    fun provideImageGenerationRepository(
+        openAIProvider: OpenAIImageGenProvider,
+        stabilityProvider: StabilityImageGenProvider
+    ): ImageGenerationRepository = ImageGenerationRepositoryImpl(
+        openAIProvider = openAIProvider,
+        stabilityProvider = stabilityProvider
+    )
+
+    @Provides
+    @Singleton
+    fun provideOpenAIImageGenProvider(
+        @Named("ImageGenBaseUrl") baseUrl: String,
+        @Named("ImageGenApiKey") apiKey: String
+    ): OpenAIImageGenProvider = OpenAIImageGenProvider(baseUrl, apiKey)
+
+    @Provides
+    @Singleton
+    fun provideStabilityImageGenProvider(
+        @Named("StabilityBaseUrl") baseUrl: String,
+        @Named("StabilityApiKey") apiKey: String
+    ): StabilityImageGenProvider = StabilityImageGenProvider(baseUrl, apiKey)
+}
+
+@Module
+@InstallIn(ApplicationComponent::class)
+object RepositoryModule {
+
+    @Provides
+    @Singleton
+    fun provideMessageRepository(
+        messageDao: MessageDao,
+        conversationDao: ConversationDao
+    ): MessageRepository = MessageRepositoryImpl(messageDao, conversationDao)
+
+    @Provides
+    @Singleton
+    fun provideCompanionConfigRepository(
+        secureConfigManager: SecureConfigManager,
+        preferencesDataStore: androidx.datastore.preferences.PreferencesDataStore
+    ): CompanionConfigRepository = CompanionConfigRepositoryImpl(secureConfigManager, preferencesDataStore)
+
+    @Provides
+    @Singleton
+    fun provideTagRepository(tagDao: TagDao): TagRepository = TagRepositoryImpl(tagDao)
+
+    @Provides
+    @Singleton
+    fun provideAutoTagMessageUseCase(
+        aiRepository: AIRepository,
+        tagRepository: TagRepository,
+        messageRepository: MessageRepository
+    ): AutoTagMessageUseCase = AutoTagMessageUseCase(
+        aiRepository = aiRepository,
+        tagRepository = tagRepository,
+        messageRepository = messageRepository
+    )
+
+    @Provides
+    @Singleton
+    fun provideDeviceContextProvider(@ApplicationContext context: Context): DeviceContextProvider =
+        DeviceContextProvider(context)
+}
+
+@Module
+@InstallIn(ApplicationComponent::class)
+object ProactiveModule {
+
+    @Provides
+    @Singleton
+    fun provideProactiveEngine(
+        aiRepository: AIRepository,
+        messageRepository: MessageRepository,
+        notificationHelper: NotificationHelper,
+        companionConfigRepository: CompanionConfigRepository
+    ): ProactiveEngine = ProactiveEngine(
+        aiRepository = aiRepository,
+        messageRepository = messageRepository,
+        notificationHelper = notificationHelper,
+        configRepository = companionConfigRepository
+    )
+}
+
+@Module
+@InstallIn(ServiceComponent::class)
+object ServiceModule {
+
+    @Provides
+    fun provideForegroundService(): CompanionForegroundService = CompanionForegroundService()
+
+    @Provides
+    fun provideNotificationHelper(@ApplicationContext context: Context): NotificationHelper = NotificationHelper(context)
+}
