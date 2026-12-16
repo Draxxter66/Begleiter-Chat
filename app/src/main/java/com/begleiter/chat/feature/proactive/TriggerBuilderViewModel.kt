@@ -1,6 +1,6 @@
 package com.begleiter.chat.feature.proactive
 
-import androidx.hilt.lifecycle.HiltViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
 import androidx.lifecycle.viewModelScope
 import com.begleiter.chat.core.model.ProactiveTrigger
 import com.begleiter.chat.core.model.TriggerRule

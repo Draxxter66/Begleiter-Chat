@@ -30,7 +30,7 @@ interface MessageDao {
     @Query("SELECT * FROM messages WHERE id = :id")
     fun getById(id: String): Flow<MessageEntity?>
 
-    @Query("SELECT * FROM messages WHERE conversationId = :conversationId AND isRead = 0")
+    @Query("SELECT COUNT(*) FROM messages WHERE conversationId = :conversationId AND isRead = 0")
     suspend fun getUnreadCount(conversationId: String): Int
 
     @Query("UPDATE messages SET isRead = 1 WHERE conversationId = :conversationId")
@@ -71,5 +71,5 @@ interface MessageDao {
     suspend fun deleteOldMessages(beforeTimestamp: Long): Int
 
     @Query("SELECT * FROM messages ORDER BY timestamp DESC")
-    suspend fun getAllMessages(includeProactive: Boolean, includeImages: Boolean): List<MessageEntity>
+    suspend fun getAllMessages(): List<MessageEntity>
 }

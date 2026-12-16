@@ -29,10 +29,9 @@ import com.begleiter.chat.feature.proactive.ProactiveEngine
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.components.ApplicationComponent
-import dagger.hilt.android.components.ServiceComponent
+import javax.inject.Singleton
+import dagger.hilt.components.SingletonComponent
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.android.scopes.Singleton
 import javax.inject.Named
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -41,7 +40,7 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 
 @Module
-@InstallIn(ApplicationComponent::class)
+@InstallIn(SingletonComponent::class)
 object DatabaseModule {
 
     @Provides
@@ -70,7 +69,7 @@ object DatabaseModule {
 }
 
 @Module
-@InstallIn(ApplicationComponent::class)
+@InstallIn(SingletonComponent::class)
 object PreferencesModule {
 
     @Provides
@@ -85,7 +84,7 @@ object PreferencesModule {
 }
 
 @Module
-@InstallIn(ApplicationComponent::class)
+@InstallIn(SingletonComponent::class)
 object NetworkModule {
 
     @Provides
@@ -116,7 +115,7 @@ object NetworkModule {
 }
 
 @Module
-@InstallIn(ApplicationComponent::class)
+@InstallIn(SingletonComponent::class)
 object AIModule {
 
     @Provides
@@ -154,7 +153,7 @@ object AIModule {
 }
 
 @Module
-@InstallIn(ApplicationComponent::class)
+@InstallIn(SingletonComponent::class)
 object RepositoryModule {
 
     @Provides
@@ -194,7 +193,7 @@ object RepositoryModule {
 }
 
 @Module
-@InstallIn(ApplicationComponent::class)
+@InstallIn(SingletonComponent::class)
 object ProactiveModule {
 
     @Provides
@@ -213,11 +212,8 @@ object ProactiveModule {
 }
 
 @Module
-@InstallIn(ServiceComponent::class)
+@InstallIn(SingletonComponent::class)
 object ServiceModule {
-
-    @Provides
-    fun provideForegroundService(): CompanionForegroundService = CompanionForegroundService()
 
     @Provides
     fun provideNotificationHelper(@ApplicationContext context: Context): NotificationHelper = NotificationHelper(context)

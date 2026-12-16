@@ -53,5 +53,5 @@ class MessageRepositoryImpl @Inject constructor(
     override suspend fun getAllMessages(
         includeProactive: Boolean = true,
         includeImages: Boolean = true
-    ) = messageDao.getAllMessages(includeProactive, includeImages)
+    ) = messageDao.getAllMessages()
 }
