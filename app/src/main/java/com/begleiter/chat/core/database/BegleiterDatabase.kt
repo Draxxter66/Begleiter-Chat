@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
         CompanionConfigEntity::class
     ],
     version = 1,
+    exportSchema = false,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
