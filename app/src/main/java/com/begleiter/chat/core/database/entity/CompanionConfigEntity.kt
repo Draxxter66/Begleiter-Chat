@@ -47,5 +47,5 @@ data class CompanionConfigEntity(
         quietHoursEnd = proactiveQuietHoursEnd
     )
 
-    val proactiveTriggersJson: String = proactiveTriggers
+    val proactiveTriggersJson: String get() = proactiveTriggers
 }
